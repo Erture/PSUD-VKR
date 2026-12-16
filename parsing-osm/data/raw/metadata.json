@@ -1,0 +1,10 @@
+{
+    "source": "OpenStreetMap",
+    "api": "https://overpass-api.de/api/interpreter",
+    "territory": "Москва",
+    "region_code": "RU-MOW",
+    "received_at": "2026-12-15T21:25:49.113193+00:00",
+    "osm_timestamp": "2026-12-15T21:24:17Z",
+    "record_count": 1355,
+    "query": "\n[out:json][timeout:180];\n\narea\n  [\"boundary\"=\"administrative\"]\n  [\"ISO3166-2\"=\"RU-MOW\"]\n  ->.searchArea;\n\nnwr[\"leisure\"=\"park\"](area.searchArea);\n\nout geom;\n"
+}

@@ -1,0 +1,6 @@
+﻿flag;description;record_count
+name_tag_missing;Ключ name отсутствует;852
+relation_has_nested_relation;Есть вложенные отношения;8
+relation_inner_endpoint_check_incomplete;Проверка концов внутреннего контура неполная;2
+relation_non_way_boundary_member;В контуре есть участник, не являющийся way;2
+relation_inner_unpaired_endpoints;У фрагментов внутреннего контура есть неспаренные концы;1
