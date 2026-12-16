@@ -349,7 +349,10 @@ def analyze():
     write_csv("diagnostics.csv", ["flag", "description", "record_count"],
               ({"flag": flag, "description": FLAG_DESCRIPTIONS[flag],
                 "record_count": count}
-               for flag, count in flag_counts.most_common()))
+               for flag, count in sorted(
+                   flag_counts.items(),
+                   key=lambda item: (-item[1], item[0])
+               )))
 
     expected = metadata.get("record_count")
     identities_count = sum(identities.values())
@@ -393,7 +396,10 @@ def analyze():
                  for key, value in member_counts.most_common())
     lines += ["", "5. Диагностические наблюдения (число записей):"]
     lines.extend(f"   {FLAG_DESCRIPTIONS[flag]}: {count}"
-                 for flag, count in flag_counts.most_common())
+                 for flag, count in sorted(
+                     flag_counts.items(),
+                     key=lambda item: (-item[1], item[0])
+                     ))
     if not flag_counts:
         lines.append("   Наблюдений по проверенным признакам нет.")
     lines += [
