@@ -1,0 +1,1 @@
+python pr11/check_clean_deploy.py pr6/ИМЯ_DDL.sql

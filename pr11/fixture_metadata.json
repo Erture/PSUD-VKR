@@ -1,0 +1,11 @@
+{
+  "source": "OpenStreetMap",
+  "test_fixture": true,
+  "territory": "Синтетический тест, не реальная выгрузка",
+  "region_code": "PR11-TEST",
+  "received_at": "2026-12-18T20:00:00Z",
+  "osm_timestamp": "2026-12-18T20:00:00Z",
+  "record_count": 2,
+  "geometry_srid": 4326,
+  "geometry_encoding": "WKT"
+}

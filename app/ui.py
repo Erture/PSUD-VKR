@@ -23,7 +23,7 @@ LABELS = dict(dataset_id='Датасет', source='Источник', version='�
     total_records='Всего записей', accepted='Принято', rejected='Отклонено', pending='Не завершено',
     passed_checks='Успешные проверки', failed_checks='Неуспешные проверки', not_applicable='Неприменимо',
     execution_errors='Ошибки выполнения', critical_issues='Критические нарушения', warnings='Предупреждения',
-    metric='Показатель', value='Значение', diagnostic='Диагностика', reason='Причина', outcome_status='Итог записи', passed='Пройдено', failed='Не пройдено')
+    metric='Показатель', value='Значение', diagnostic='Диагностика', reason='Причина', rejection_reason='Причина отклонения', outcome_status='Итог записи', passed='Пройдено', failed='Не пройдено')
 VALUES = {'accepted':'Принято','rejected':'Отклонено','pending':'Не завершено','passed':'Пройдено',
           'failed':'Не пройдено / сбой','not_applicable':'Неприменимо','error':'Ошибка',
           'warning':'Предупреждение','completed':'Завершён','running':'Выполняется',
@@ -159,6 +159,8 @@ class Table(QWidget):
         self.model.reset(rows)
         if self.model.fields == ['metric','value']:
             self.view.setColumnWidth(0,250)
+        if 'rejection_reason' in self.model.fields:
+            self.view.setColumnWidth(self.model.fields.index('rejection_reason'),420)
         self.update_count()
 
     def selected(self):

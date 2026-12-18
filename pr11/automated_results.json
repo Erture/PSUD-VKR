@@ -1,0 +1,67 @@
+[
+  {
+    "id": "TC-007",
+    "result": "Passed",
+    "details": "{'account': 'psud_app_analyst', 'database': 'park_monitoring'}"
+  },
+  {
+    "id": "TC-008",
+    "result": "Passed",
+    "details": "{'account': 'psud_app_admin', 'database': 'park_monitoring'}"
+  },
+  {
+    "id": "TC-009",
+    "result": "Passed",
+    "details": "Отказ SQLSTATE 42501"
+  },
+  {
+    "id": "TC-010",
+    "result": "Passed",
+    "details": "Отказ SQLSTATE 42501"
+  },
+  {
+    "id": "TC-011",
+    "result": "Passed",
+    "details": "Отказ SQLSTATE 23505; частичных данных нет"
+  },
+  {
+    "id": "TC-012",
+    "result": "Passed",
+    "details": "Отказ SQLSTATE 22023"
+  },
+  {
+    "id": "TC-013",
+    "result": "Passed",
+    "details": "Отказ SQLSTATE 22023"
+  },
+  {
+    "id": "TC-014",
+    "result": "Passed",
+    "details": "Датасет 13, запуск 14; 2 записи, 1 принята, 1 отклонена; причина доступна; откат"
+  },
+  {
+    "id": "TC-015",
+    "result": "Passed",
+    "details": "Версии 1/2 неизменяемы; активация, деактивация и удаление выполнены; откат"
+  },
+  {
+    "id": "TC-016",
+    "result": "Passed",
+    "details": "Отказ SQLSTATE 23503; правило сохранено"
+  },
+  {
+    "id": "TC-017",
+    "result": "Passed",
+    "details": "run=6; 1355 итогов, 9485 проверок, 858 нарушений; geometry_valid подтверждена"
+  },
+  {
+    "id": "TC-018",
+    "result": "Passed",
+    "details": "run=6; CSV: 1350 допущенных записей; JSON читается"
+  },
+  {
+    "id": "TC-019",
+    "result": "Passed",
+    "details": "Старый запуск 6 неизменен; создан новый 15 (откат)"
+  }
+]

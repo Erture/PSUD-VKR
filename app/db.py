@@ -70,9 +70,44 @@ class Database:
         return self.query('SELECT * FROM validation.run_summary(%s::bigint)', (run,))
 
     def outcomes(self, run):
-        return self.query('''SELECT p.record_id,p.osm_type,p.osm_id,p.attributes->>'name' AS name,o.status
-            FROM validation.record_outcomes o JOIN staging.park_records p USING(record_id)
-            WHERE o.run_id=%s ORDER BY p.row_number''', (run,))
+        # Причины берутся из сохранённой истории выбранного запуска,
+        # а не из текущих версий/активности правил.
+        # Агрегация сохраняет одну строку на объект.
+        return self.query('''
+            SELECT
+                p.record_id,
+                p.osm_type,
+                p.osm_id,
+                p.attributes->>'name' AS name,
+                o.status,
+                CASE WHEN o.status = 'rejected' THEN (
+                    SELECT string_agg(
+                        vr.code || ': ' ||
+                        COALESCE(i.reason, res.diagnostic, 'Причина не сохранена'),
+                        ' | ' ORDER BY vr.code, rv.version_no, res.result_id, i.issue_id
+                    )
+                    FROM validation.validation_results res
+                    JOIN validation.run_rules rr
+                        ON rr.run_rule_id = res.run_rule_id
+                        AND rr.run_id = res.run_id
+                    JOIN validation.rule_versions rv
+                        ON rv.version_id = rr.version_id
+                    JOIN validation.validation_rules vr
+                        ON vr.rule_id = rv.rule_id
+                    LEFT JOIN validation.validation_issues i
+                        ON i.result_id = res.result_id
+                    WHERE res.outcome_id = o.outcome_id
+                        AND res.run_id = o.run_id
+                        AND res.status = 'failed'
+                        AND (rv.mandatory OR rv.severity = 'error')
+                ) END AS rejection_reason
+            FROM validation.record_outcomes o
+            JOIN staging.park_records p
+                ON p.record_id = o.record_id
+                AND p.dataset_id = o.dataset_id
+            WHERE o.run_id = %s
+            ORDER BY p.row_number
+        ''', (run,))
 
     def checks(self, run):
         return self.query('''SELECT p.osm_type,p.osm_id,p.attributes->>'name' AS name,r.code,v.version_no,
